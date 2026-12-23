@@ -2,6 +2,11 @@ use std::fs::File;
 use std::io::Read;
 use std::path::Path;
 
+#[derive(Debug)]
+enum Keywords {
+    FUNCTION
+}
+
 fn main() {
     println!("Hello, world!");
 
@@ -18,4 +23,14 @@ fn main() {
         Err(why) => panic!("couldn't read file {}: {}", display, why),
         Ok(_) => println!("{} contains: \n {}", display, contents),
     };
+
+    let mut lexar_output: Vec<Keywords> = Vec::new();
+    for word in contents.split_whitespace() {
+        match word {
+           "fn" => lexar_output.push(Keywords::FUNCTION),
+           _ => continue,
+        };
+    }
+
+    println!("{:?}", lexar_output);
 }
